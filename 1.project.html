@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>DOM</title>
+    <style>
+        .main-container{
+            display:flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: black;
+            height: 100vh;
+        }
+        .cat-style{
+            height: 40vh;
+            width: 40vw;
+        }
+        .bulb-style{
+            height: 40vh;
+            width: 40vw;
+        }
+        .switch-on{
+            padding: 10px;
+            margin: 5px;
+            font-size: 30px;
+            border-radius: 10px;
+            background-color: rgb(36, 197, 36);
+        }
+         .switch-off{
+            padding: 10px;
+            margin: 5px;
+            font-size: 30px;
+            border-radius: 10px;
+            background-color: rgb(221, 21, 21);
+         }
+
+
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRblMlrvfc_4QxIvnGRoR8oINZc8ZtTbKWpTg&s" alt="cat-image"class="cat-style"id="catid">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHh-mgZ0Pu1sZ8xAB281EIJBBWl0spMZNb0SPxAmPVXQ&s" alt="bulb-image"class="bulb-style"id="bulbid">
+
+    <div>
+        <button class="switch-on" onclick="bulbon()">switch-on</button>
+        <button class="switch-off" onclick="bulboff()">switch-off</button>
+    </div>
+    </div>
+
+    <script>
+        let catimage=document.getElementById("catid");
+         let bulbimage=document.getElementById("bulbid");
+
+         console.log(catimage);
+          console.log(bulbimage);
+
+          function bulbon(){
+            catimage.src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRblMlrvfc_4QxIvnGRoR8oINZc8ZtTbKWpTg&s";
+            bulbimage.src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHh-mgZ0Pu1sZ8xAB281EIJBBWl0spMZNb0SPxAmPVXQ&s";
+          }
+
+           function bulboff(){
+            catimage.src="https://media.istockphoto.com/id/1282555139/vector/closeup-cat-eyes-of-black-cat-in-dark-night-vector-illustration.jpg?s=612x612&w=0&k=20&c=GG89Z3YLdc9I3RpeOFffLwpj4jLIe_Cvi3Z9tm7Daaw=";
+            bulbimage.src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuKA-aFJS3WrLqIQJD4Oq_mtRy-DPjq_R9lg&s";
+           }
+    </script> 
+</body>
+</html>

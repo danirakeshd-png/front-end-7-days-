@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+    <style>
+        *{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(58, 98, 121);
+}
+
+.main-container{
+    border: 1px solid rgba(165, 165, 165, 0.5);
+    padding: 20px 10px;
+    border-radius: 30px;
+    font-style:oblique;
+    background-color:bisque;
+    font-size: medium;
+    
+}
+
+h1{
+    color: rgb(3, 43, 37);
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.btns-and-lights{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding-top: 10px;
+}
+
+
+.btns{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+button{
+    background-color: rgba(2, 44, 27, 0.703);
+    height: 30px;
+    width: 80px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 800;
+}
+
+.light{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: rgba(2, 44, 20, 0.703);;
+    height: 180px;
+    width: 60px;
+    border-radius: 20px;
+}
+
+.circle{
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    background-color: rgba(181, 169, 189, 0.872);
+}
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Trafic Light</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <h1>TRAFFIC SIGNALS</h1>
+
+        <div class="btns-and-lights">
+            <div class="btns">
+                <button id="stop">Stop</button>
+                <button id="ready">Ready</button>
+                <button id="go">Go</button>
+            </div>
+
+            <div class="light">
+                <div class="circle" id="red"></div>
+                <div class="circle" id="yellow"></div>
+                <div class="circle" id="green"></div>
+        </div>
+        </div>
+
+    </div>
+
+
+    <script >
+       let stopBtn = document.getElementById("stop");
+let readyBtn = document.getElementById("ready");
+let goBtn = document.getElementById("go");
+
+let redLight = document.getElementById("red");
+let yellowLight = document.getElementById("yellow");
+let greenLight = document.getElementById("green");
+
+//Clicking on stopBtn --->
+stopBtn.addEventListener("click",()=>{
+
+    //border to buttons
+    stopBtn.style.border = "3px solid rgba(255, 0, 0, 0.5)";
+    readyBtn.style.border = "rgba(70, 0, 117, 0.872)";
+    goBtn.style.border = "rgba(70, 0, 117, 0.872)";
+
+    //font colors to text of buttons
+    stopBtn.style.color = "rgb(255,0,0)";
+    readyBtn.style.color = "rgb(0, 0, 0)";
+    goBtn.style.color = "rgb(0, 0, 0)";
+
+    //changing Btn background color
+    // stopBtn.style.backgroundColor = "red";
+    // readyBtn.style.backgroundColor = "rgba(70, 0, 117, 0.872)";
+    // goBtn.style.backgroundColor = "rgba(70, 0, 117, 0.872)";
+
+    //Changing button shadow
+    stopBtn.style.boxShadow = "0 0 20px red";
+    readyBtn.style.boxShadow = "none";
+    goBtn.style.boxShadow = "none";
+
+    //Changeing light color
+    redLight.style.backgroundColor = "red";
+    yellowLight.style.backgroundColor = "rgba(70, 0, 117, 0.872) ";
+    greenLight.style.backgroundColor = "rgba(70, 0, 117, 0.872)";
+
+
+    //Changeing light shadow
+    redLight.style.boxShadow = "0 0 10px red";
+    yellowLight.style.boxShadow = "none";
+    greenLight.style.boxShadow = "none";
+
+});
+
+
+
+//clicking on readyBtn --->
+readyBtn.addEventListener("click",()=>{
+    
+    //border to buttons
+    stopBtn.style.border = "none";
+    readyBtn.style.border = "3px solid rgba(238, 255, 0, 0.5)";
+    goBtn.style.border = "none";
+
+    //font colors to text of buttons
+    stopBtn.style.color = "rgb(0, 0, 0)";
+    readyBtn.style.color = "yellow";
+    goBtn.style.color = "rgb(0, 0, 0)";
+
+    //changing Btn background color
+    // readyBtn.style.backgroundColor = "yellow";
+    // stopBtn.style.backgroundColor = "rgba(70, 0, 117, 0.872)";
+    // goBtn.style.backgroundColor = "rgba(70, 0, 117, 0.872)";
+
+    //Changing button shadow
+    stopBtn.style.boxShadow = "none";
+    readyBtn.style.boxShadow = "0 0 10px yellow";
+    goBtn.style.boxShadow = "none";
+
+
+    //Changeing light color
+    redLight.style.backgroundColor = "rgba(70, 0, 117, 0.872)";
+    yellowLight.style.backgroundColor = "yellow";
+    greenLight.style.backgroundColor = "rgba(70, 0, 117, 0.872)";
+    
+    //changing light shadow
+    redLight.style.boxShadow = "none";
+    yellowLight.style.boxShadow = "0 0 10px yellow";
+    greenLight.style.boxShadow = "none";
+});
+
+
+//clicking on goBtn --->
+goBtn.addEventListener("click",()=>{
+
+    //border to buttons
+    stopBtn.style.border = "none";
+    readyBtn.style.border = "none";
+    goBtn.style.border = "3px solid rgba(0, 255, 0, 0.5)";
+
+    //font colors to text of buttons
+    stopBtn.style.color = "rgb(0, 0, 0)";
+    readyBtn.style.color = "rgb(0, 0, 0)";
+    goBtn.style.color = "rgb(0,255,0)";
+
+    //changing Btn background color
+    // readyBtn.style.backgroundColor = "rgba(70, 0, 117, 0.872)";
+    // stopBtn.style.backgroundColor = "rgba(70, 0, 117, 0.872)";
+    // goBtn.style.backgroundColor = "rgb(0, 255, 0)";
+    
+    //Changing button shadow
+    stopBtn.style.boxShadow = "none";
+    readyBtn.style.boxShadow = "none";
+    goBtn.style.boxShadow = "0 0 10px rgb(0, 255, 0)";
+
+    //Changeing light color
+    redLight.style.backgroundColor = "rgba(70, 0, 117, 0.872)";
+    yellowLight.style.backgroundColor = "rgba(70, 0, 117, 0.872)";
+    greenLight.style.backgroundColor = "rgb(0, 255, 0)";
+
+    //Changeing light shadow
+    redLight.style.boxShadow = "none";
+    yellowLight.style.boxShadow = "none";
+    greenLight.style.boxShadow = "0 0 20px rgb(0, 255, 0)";
+}); 
+    </script>
+
+</body>
+</html>
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>

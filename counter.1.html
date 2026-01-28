@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <style>
+        #uservalue{
+            font-size: 100px;
+            font-weight: bold;
+            color: brown;
+        }
+    </style>
+</head>
+
+    <div>
+    <h1>counter app</h1>
+    <p id="uservalue">0</p>
+
+    <div>
+        <button onclick="increment()">increase</button>
+        <button onclick="reset()">reset</button>
+        <button onclick="decrease">decrease</button>
+    </div>
+    </div>
+
+    <script>
+        let total=document.getElementById("uservalue");
+
+        function increment(){
+            //let prevvalue=parseInt(total.textcontent);
+            let updatevalue=(parseInt(total.textContent)+1);
+            total.textContent=updatevalue;
+        }
+        function reset(){
+            total.textContent=0;
+        }
+        function decrease(){
+            let updatevalue=(parseInt(total.textContent)-1);
+            total.textContent=updatevalue;
+        }
+
+  </script>
+</body>
+</html>
